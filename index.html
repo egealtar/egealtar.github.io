@@ -32,17 +32,21 @@ a{color:inherit;text-underline-offset:3px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:14px;font:600 17px Fredoka,Figtree,sans-serif;text-decoration:none;background:var(--blue);color:#fff;box-shadow:0 4px 0 #0b3a8f}
 .btn.alt{background:var(--cream);color:var(--ink);box-shadow:0 4px 0 #cdb88f}
 
-.hero{background:linear-gradient(#4f9fd6,var(--sky) 60%,#d7effb);padding-bottom:0;position:relative}
-.hero .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,72px);align-items:center}
-.hero .txt{padding-bottom:clamp(120px,12vw,170px)}
-.road{position:absolute;inset:auto 0 0;height:96px;background:var(--night);border-top:12px solid #f4dcb4}
-.road::after{content:"";position:absolute;inset:36px 0 auto;height:7px;background:repeating-linear-gradient(90deg,var(--cream) 0 56px,transparent 56px 104px)}
-.hero .in>*{position:relative;z-index:1}
+.hero{background:linear-gradient(#3f5fa8,#6f93d3 62%,#9dbdec);position:relative;overflow:hidden;padding-top:clamp(28px,4vw,48px);padding-bottom:clamp(40px,5vw,64px);color:#fff}
+.hero .in{position:relative;z-index:1;display:grid;gap:clamp(22px,2.6vw,32px)}
+.hero .txt{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between}
+.hero .lede{margin-top:10px}
+.hero .links{margin-top:0}
+.hills{position:absolute;inset:auto 0 -2px;width:100%;height:42%}
 .phone{justify-self:center;width:min(100%,300px);padding:9px;border-radius:44px;background:#14101f;box-shadow:0 0 0 2px #4a4460,0 24px 40px #1b143466}
+.phone.wide{width:min(100%,1040px);border-radius:46px;margin:0}
+.phone.wide video{aspect-ratio:1280/588}
 .phone video{width:100%;aspect-ratio:540/1174;border-radius:36px;background:#14101f}
-.show{margin-bottom:28px;display:grid;gap:12px;justify-items:center}
+.show{display:grid;gap:14px;justify-items:center}
 .play{min-height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--cream);color:var(--ink);font:600 15px Figtree,sans-serif;cursor:pointer}
 
+.duo{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,72px);align-items:center;margin-bottom:clamp(36px,5vw,64px)}
+.duo .head{margin:0}
 .game{background:var(--night);color:var(--cream)}
 .game p{color:var(--soft)}
 .head{display:grid;gap:16px;margin-bottom:clamp(28px,4vw,48px)}
@@ -64,11 +68,8 @@ a{color:inherit;text-underline-offset:3px}
 .four{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,48px) clamp(28px,5vw,72px);margin-top:clamp(36px,5vw,64px)}
 .four h3{margin-bottom:8px}.game .four h3{color:var(--sun)}
 
-.color{background:var(--snow)}
-.wide{margin-top:clamp(28px,4vw,44px);border-radius:24px;overflow:hidden}
-.wide video{width:100%}
-.color .play{display:block;margin:14px auto 0;background:var(--ink);color:var(--cream)}
-.color .trio{margin-top:28px}
+.color{position:relative;z-index:1;margin-top:-1px;background:var(--snow)}
+.color .trio{margin-top:clamp(28px,4vw,44px)}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
 .trio img{border-radius:18px;width:100%}
 .cap{font-size:14px;margin-top:12px;color:#4a4266}
@@ -81,8 +82,8 @@ footer{color:var(--cream)}
 footer .in{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
 footer .links{margin:0}
 @media(max-width:760px){
- .hero .in,.lab{grid-template-columns:minmax(0,1fr)}
- .hero .txt{padding-bottom:0}.phone{width:min(72vw,270px)}
+ .duo,.lab{grid-template-columns:minmax(0,1fr)}
+ .phone{width:min(72vw,270px)}.phone.wide{width:100%;padding:6px;border-radius:24px}.phone.wide video{border-radius:19px}
  .four{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}
  .trio{gap:8px}.trio img{border-radius:12px}
 }
@@ -93,24 +94,53 @@ footer .links{margin:0}
 <header class="hero band">
  <div class="in">
   <div class="txt">
-   <h1>Ege Altar Deniz</h1>
-   <p class="lede">Unity developer in Istanbul. I make mobile games and the tools behind them.</p>
-   <div class="links"><a class="btn" href="#hop-on">Hop On!</a><a class="btn alt" href="#coloring">3D coloring</a></div>
+   <div>
+    <h1>Ege Altar Deniz</h1>
+    <p class="lede">Unity developer in Istanbul. I make mobile games and the tools behind them.</p>
+   </div>
+   <div class="links"><a class="btn" href="#coloring">3D coloring</a><a class="btn alt" href="#hop-on">Hop On!</a></div>
   </div>
   <div class="show clip">
-   <div class="phone"><video class="film" src="hopon.mp4" poster="poster.jpg" muted loop playsinline preload="metadata" aria-label="Hop On! gameplay on an iPhone: levels 2 and 3 are played and won"></video></div>
+   <div class="phone wide"><video class="film" src="coloring.mp4" poster="coloring-poster.jpg" width="1280" height="588" muted loop playsinline preload="auto" aria-label="3D coloring on an iPhone: a model is picked in the showroom, painted with a spray can, zoomed into and finished"></video></div>
    <button class="play" type="button">Play video</button>
   </div>
  </div>
- <div class="road" aria-hidden="true"></div>
+ <svg class="hills" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90Q180 10 400 80T800 60T1200 90V220H0Z" fill="#b9d2f6"/><path d="M0 150Q260 80 560 140T1200 120V220H0Z" fill="#e4eefc"/></svg>
 </header>
 
 <main>
+<section class="color band" id="coloring">
+ <div class="in">
+  <div class="head" style="margin:0">
+   <h2>3D coloring at Otsimo</h2>
+   <p>Otsimo makes a children's coloring app with millions of downloads. I built its 3D mode: children pick a model, turn it around, paint it, and see it celebrate when it is done.</p>
+  </div>
+  <div class="trio">
+   <img src="tree.jpg" width="720" height="600" alt="A Christmas tree model painted green">
+   <img src="bells.jpg" width="720" height="600" alt="Two bells with a red bow, partly painted">
+   <img src="cane.jpg" width="720" height="600" alt="A candy cane with red and green stripes">
+  </div>
+  <p class="cap">I built the Unity side. Characters, models and art belong to Otsimo and its partners.</p>
+  <div class="four">
+   <div><h3>Painting</h3><p>Brushes, colours, undo, zoom and rotation on a 3D model.</p></div>
+   <div><h3>Showroom</h3><p>Swiping between models, lighting, shadows and the celebration.</p></div>
+   <div><h3>Artist tools</h3><p>Editor tools that turn an artist's model into one children can paint.</p></div>
+  </div>
+ </div>
+</section>
+
 <section class="game band" id="hop-on">
  <div class="in">
-  <div class="head">
-   <h2>Hop On!</h2>
-   <p>A mobile puzzle game I made in Unity. Tap passengers out of the crowd and onto the bus of their colour before the time runs out.</p>
+  <div class="duo">
+   <div class="head">
+    <h2>Hop On!</h2>
+    <p>A mobile puzzle game I made in Unity. Tap passengers out of the crowd and onto the bus of their colour before the time runs out.</p>
+    <div class="links"><a class="btn" href="https://github.com/egealtar/HopOn">Code on GitHub</a></div>
+   </div>
+   <div class="show clip">
+    <div class="phone"><video class="film" src="hopon.mp4" poster="poster.jpg" width="540" height="1174" muted loop playsinline preload="metadata" aria-label="Hop On! gameplay on an iPhone: levels 2 and 3 are played and won"></video></div>
+    <button class="play" type="button">Play video</button>
+   </div>
   </div>
   <div class="lab">
    <div class="stage">
@@ -127,31 +157,6 @@ footer .links{margin:0}
    <div><h3>Gameplay</h3><p>Boarding, waiting seats, the timer, wins and losses, and picking up where you left off.</p></div>
    <div><h3>Level editor</h3><p>Draw a level, play it right away, and let the editor check that it can be finished.</p></div>
    <div><h3>Look and feel</h3><p>Bus and crowd animation, fireworks and haptics.</p></div>
-  </div>
-  <div class="links"><a class="btn" href="https://github.com/egealtar/HopOn">Code on GitHub</a></div>
- </div>
-</section>
-
-<section class="color band" id="coloring">
- <div class="in">
-  <div class="head" style="margin:0">
-   <h2>3D coloring at Otsimo</h2>
-   <p>Otsimo makes a children's coloring app with millions of downloads. I built its 3D mode: children pick a model, turn it around, paint it, and see it celebrate when it is done.</p>
-  </div>
-  <div class="clip">
-   <div class="wide"><video class="film" src="coloring.mp4" poster="coloring-poster.jpg" width="1280" height="588" muted loop playsinline preload="metadata" aria-label="3D coloring on an iPhone: a model is picked in the showroom, painted with a spray can, zoomed into and finished"></video></div>
-   <button class="play" type="button">Play video</button>
-  </div>
-  <div class="trio">
-   <img src="tree.jpg" width="720" height="600" alt="A Christmas tree model painted green">
-   <img src="bells.jpg" width="720" height="600" alt="Two bells with a red bow, partly painted">
-   <img src="cane.jpg" width="720" height="600" alt="A candy cane with red and green stripes">
-  </div>
-  <p class="cap">I built the Unity side. Characters, models and art belong to Otsimo and its partners.</p>
-  <div class="four">
-   <div><h3>Painting</h3><p>Brushes, colours, undo, zoom and rotation on a 3D model.</p></div>
-   <div><h3>Showroom</h3><p>Swiping between models, lighting, shadows and the celebration.</p></div>
-   <div><h3>Artist tools</h3><p>Editor tools that turn an artist's model into one children can paint.</p></div>
   </div>
  </div>
 </section>
