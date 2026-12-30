@@ -75,6 +75,9 @@ a{color:inherit;text-underline-offset:3px}
 .cap{font-size:14px;margin-top:12px;color:#4a4266}
 
 .about{background:var(--sun)}
+.about h3{font-size:clamp(24px,3vw,32px);margin-top:clamp(40px,5vw,56px)}
+.about h3+.rows{margin-top:18px}
+.about h3+.rows .row{padding:14px 0}
 .rows{display:grid;margin-top:28px;border-top:2px solid var(--ink)}
 .row{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:6px 32px;padding:20px 0;border-bottom:2px solid #241b3a33}
 .row strong{font:600 20px/1.25 Fredoka,sans-serif;display:block}
@@ -167,7 +170,16 @@ footer .links{margin:0}
   <div class="rows">
    <div class="row"><span>June to November 2026</span><div><strong>Unity Developer, Otsimo</strong></div></div>
    <div class="row"><span>Graduated June 2026</span><div><strong>BSc Computer Science and Engineering, Sabancı University</strong></div></div>
-   <div class="row"><span>Tools I use</span><div><strong>Unity, C#, URP, DOTween, Git</strong></div></div>
+  </div>
+  <h3>Tools I use</h3>
+  <div class="rows">
+   <div class="row"><span>Engine</span><div><strong>Unity 6, Unity 2022 LTS, C#, Built-in Render Pipeline, URP</strong></div></div>
+   <div class="row"><span>Graphics</span><div><strong>HLSL and ShaderLab, Paint in 3D, Particle System, ASTC textures</strong></div></div>
+   <div class="row"><span>Animation</span><div><strong>Animator, DOTween</strong></div></div>
+   <div class="row"><span>Code</span><div><strong>UniTask, Addressables, custom editor tools, Unity Test Framework</strong></div></div>
+   <div class="row"><span>Performance</span><div><strong>Unity Profiler, Memory Profiler</strong></div></div>
+   <div class="row"><span>Builds</span><div><strong>iOS with Xcode, Android</strong></div></div>
+   <div class="row"><span>Version control</span><div><strong>Git, GitHub</strong></div></div>
   </div>
  </div>
 </section>
