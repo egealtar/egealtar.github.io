@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ege Altar Deniz, Unity Developer</title>
+<meta name="description" content="Unity developer in Istanbul. Mobile games and the tools behind them.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ege Altar Deniz, Unity Developer">
+<meta property="og:description" content="Unity developer in Istanbul. Mobile games and the tools behind them.">
+<meta property="og:url" content="https://egealtar.github.io/">
+<meta property="og:image" content="https://egealtar.github.io/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='8' width='28' height='15' rx='4' fill='%231557c8'/%3E%3Cpath d='M6 12h5v5H6zm7.500 0h5v5h-5zm7.500 0h5v5h-5z' fill='%23fff6e6'/%3E%3Cg fill='%23241b3a' stroke='%23fff6e6' stroke-width='1.500'%3E%3Ccircle cx='9' cy='23' r='3.500'/%3E%3Ccircle cx='23' cy='23' r='3.500'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--sky:#7cc3ec;--night:#2f2649;--night2:#40345f;--cream:#fff6e6;--ink:#241b3a;--blue:#1557c8;--sun:#ffc531;--snow:#e4eefc;--soft:#d9d0ee}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--night);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Figtree,system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,60px)}h2{font-size:clamp(32px,4.4vw,48px)}h3{font-size:22px;line-height:1.2}
+p{margin:0;max-width:62ch}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1160px;margin-inline:auto}
+.lede{font-size:clamp(18px,1.7vw,21px);line-height:1.45;margin-top:18px}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:14px;font:600 17px Fredoka,Figtree,sans-serif;text-decoration:none;background:var(--blue);color:#fff;box-shadow:0 4px 0 #0b3a8f}
+.btn.alt{background:var(--cream);color:var(--ink);box-shadow:0 4px 0 #cdb88f}
+
+.hero{background:linear-gradient(#4f9fd6,var(--sky) 60%,#d7effb);padding-bottom:0;position:relative}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero .txt{padding-bottom:clamp(120px,12vw,170px)}
+.road{position:absolute;inset:auto 0 0;height:96px;background:var(--night);border-top:12px solid #f4dcb4}
+.road::after{content:"";position:absolute;inset:36px 0 auto;height:7px;background:repeating-linear-gradient(90deg,var(--cream) 0 56px,transparent 56px 104px)}
+.hero .in>*{position:relative;z-index:1}
+.phone{justify-self:center;width:min(100%,300px);padding:9px;border-radius:44px;background:#14101f;box-shadow:0 0 0 2px #4a4460,0 24px 40px #1b143466}
+.phone video{width:100%;aspect-ratio:540/1174;border-radius:36px;background:#14101f}
+.show{margin-bottom:28px;display:grid;gap:12px;justify-items:center}
+.play{min-height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--cream);color:var(--ink);font:600 15px Figtree,sans-serif;cursor:pointer}
+
+.game{background:var(--night);color:var(--cream)}
+.game p{color:var(--soft)}
+.head{display:grid;gap:16px;margin-bottom:clamp(28px,4vw,48px)}
+.head p{font-size:19px}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:24px;overflow:hidden;background:var(--night2)}
+.lab>div{padding:clamp(20px,3vw,36px)}.lab>div:last-child{align-self:center}.tabs{margin-bottom:0}
+.stage{background:#b7cdf3;color:var(--ink);display:grid;gap:20px;align-content:center;justify-items:center}
+.queue{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.bus{width:52px;height:26px;border-radius:8px 8px 5px 5px;background:var(--c);box-shadow:inset 0 -7px 0 #0003,inset 0 4px 0 #fff5;position:relative}
+.bus::before,.bus::after{content:"";position:absolute;bottom:-5px;width:11px;height:11px;border-radius:50%;background:#2a2338;border:3px solid #fff}
+.bus::before{left:7px}.bus::after{right:7px}
+.board{display:grid;gap:4px;width:min(100%,calc(var(--n)*54px))}
+.cell{aspect-ratio:1;border-radius:20%;background:var(--cream);box-shadow:inset 0 -3px 0 #e2d3b4;display:grid;place-items:center}
+.cell.hole{visibility:hidden}.cell.block{background:#4bb431;box-shadow:inset 0 -5px 0 #2f8420}
+.cell svg{width:74%;height:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tabs button{width:44px;height:44px;border:0;border-radius:12px;background:#574a7c;color:#fff;font:600 18px Fredoka,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--sun);color:var(--ink)}
+.four{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,48px) clamp(28px,5vw,72px);margin-top:clamp(36px,5vw,64px)}
+.four h3{margin-bottom:8px}.game .four h3{color:var(--sun)}
+
+.color{background:var(--snow)}
+.wide{margin-top:clamp(28px,4vw,44px);border-radius:24px;overflow:hidden}
+.wide video{width:100%}
+.color .play{display:block;margin:14px auto 0;background:var(--ink);color:var(--cream)}
+.color .trio{margin-top:28px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.trio img{border-radius:18px;width:100%}
+.cap{font-size:14px;margin-top:12px;color:#4a4266}
+
+.about{background:var(--sun)}
+.rows{display:grid;margin-top:28px;border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:6px 32px;padding:20px 0;border-bottom:2px solid #241b3a33}
+.row strong{font:600 20px/1.25 Fredoka,sans-serif;display:block}
+footer{color:var(--cream)}
+footer .in{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+footer .links{margin:0}
+@media(max-width:760px){
+ .hero .in,.lab{grid-template-columns:minmax(0,1fr)}
+ .hero .txt{padding-bottom:0}.phone{width:min(72vw,270px)}
+ .four{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}
+ .trio{gap:8px}.trio img{border-radius:12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero band">
+ <div class="in">
+  <div class="txt">
+   <h1>Ege Altar Deniz</h1>
+   <p class="lede">Unity developer in Istanbul. I make mobile games and the tools behind them.</p>
+   <div class="links"><a class="btn" href="#hop-on">Hop On!</a><a class="btn alt" href="#coloring">3D coloring</a></div>
+  </div>
+  <div class="show clip">
+   <div class="phone"><video class="film" src="hopon.mp4" poster="poster.jpg" muted loop playsinline preload="metadata" aria-label="Hop On! gameplay on an iPhone: levels 2 and 3 are played and won"></video></div>
+   <button class="play" type="button">Play video</button>
+  </div>
+ </div>
+ <div class="road" aria-hidden="true"></div>
+</header>
+
+<main>
+<section class="game band" id="hop-on">
+ <div class="in">
+  <div class="head">
+   <h2>Hop On!</h2>
+   <p>A mobile puzzle game I made in Unity. Tap passengers out of the crowd and onto the bus of their colour before the time runs out.</p>
+  </div>
+  <div class="lab">
+   <div class="stage">
+    <div class="queue" id="queue"></div>
+        <div class="board" id="board" role="img"></div>
+   </div>
+   <div>
+    <h3>Six levels</h3>
+    <p style="margin-top:8px">Pick one to see its board and the buses that will come.</p>
+    <div class="tabs" id="tabs" role="group" aria-label="Level"></div>
+   </div>
+  </div>
+  <div class="four">
+   <div><h3>Gameplay</h3><p>Boarding, waiting seats, the timer, wins and losses, and picking up where you left off.</p></div>
+   <div><h3>Level editor</h3><p>Draw a level, play it right away, and let the editor check that it can be finished.</p></div>
+   <div><h3>Look and feel</h3><p>Bus and crowd animation, fireworks and haptics.</p></div>
+  </div>
+  <div class="links"><a class="btn" href="https://github.com/egealtar/HopOn">Code on GitHub</a></div>
+ </div>
+</section>
+
+<section class="color band" id="coloring">
+ <div class="in">
+  <div class="head" style="margin:0">
+   <h2>3D coloring at Otsimo</h2>
+   <p>Otsimo makes a children's coloring app with millions of downloads. I built its 3D mode: children pick a model, turn it around, paint it, and see it celebrate when it is done.</p>
+  </div>
+  <div class="clip">
+   <div class="wide"><video class="film" src="coloring.mp4" poster="coloring-poster.jpg" width="1280" height="588" muted loop playsinline preload="metadata" aria-label="3D coloring on an iPhone: a model is picked in the showroom, painted with a spray can, zoomed into and finished"></video></div>
+   <button class="play" type="button">Play video</button>
+  </div>
+  <div class="trio">
+   <img src="tree.jpg" width="720" height="600" alt="A Christmas tree model painted green">
+   <img src="bells.jpg" width="720" height="600" alt="Two bells with a red bow, partly painted">
+   <img src="cane.jpg" width="720" height="600" alt="A candy cane with red and green stripes">
+  </div>
+  <p class="cap">I built the Unity side. Characters, models and art belong to Otsimo and its partners.</p>
+  <div class="four">
+   <div><h3>Painting</h3><p>Brushes, colours, undo, zoom and rotation on a 3D model.</p></div>
+   <div><h3>Showroom</h3><p>Swiping between models, lighting, shadows and the celebration.</p></div>
+   <div><h3>Artist tools</h3><p>Editor tools that turn an artist's model into one children can paint.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="about band" id="background">
+ <div class="in">
+  <h2>Background</h2>
+  <div class="rows">
+   <div class="row"><span>June to November 2026</span><div><strong>Unity Developer, Otsimo</strong></div></div>
+   <div class="row"><span>Graduated June 2026</span><div><strong>BSc Computer Science and Engineering, Sabancı University</strong></div></div>
+   <div class="row"><span>Tools I use</span><div><strong>Unity, C#, URP, DOTween, Git</strong></div></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="band">
+ <div class="in">
+  <h2>Let's talk</h2>
+  <div class="links"><a class="btn alt" href="https://www.linkedin.com/in/ege-altar-deniz-3b08a9237">LinkedIn</a><a class="btn" href="https://github.com/egealtar">GitHub</a></div>
+ </div>
+</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const colours={R:['#e3263f','red'],B:['#2470e6','blue'],G:['#35a02b','green'],Y:['#f7b515','yellow'],P:['#8a49d6','purple'],O:['#f47a1f','orange']};
+const levels=[
+ [60,'RBG',['.R.B.','GRBG.','.RBG.','.....']],
+ [60,'BRRG',['.RRR.','GBGRB','B#.#R','.GR..']],
+ [75,'RYGRB',['R.RB.R','RB##RR','GYBYGG',' .Y.. ']],
+ [90,'RYBGRP',['R.BGR.G','PY#G#PB','BPYRYRR',' ..R.. ']],
+ [120,'GRRYBPOB',['PG.B.GR','Y#BRB#O','BOP.RBR','#GYBYR#',' .ORP. ',' ..... ']],
+ [150,'OORRYGBBP',['OR.R.RY','R#RGO#B','BBO.BPB','#YY.GO#',' BO.RG ','  PPO  ']]
+];
+const person=c=>`<svg viewBox="0 0 40 48" aria-hidden="true"><g fill="${c}"><rect x="11" y="32" width="8" height="15" rx="4"/><rect x="21" y="32" width="8" height="15" rx="4"/><rect x="2" y="21" width="9" height="17" rx="4.5" transform="rotate(14 6 21)"/><rect x="29" y="21" width="9" height="17" rx="4.5" transform="rotate(-14 34 21)"/><rect x="9" y="19" width="22" height="20" rx="9"/><circle cx="20" cy="11" r="10.5"/></g><circle cx="16" cy="7" r="3" fill="#fff" opacity=".55"/></svg>`;
+const cell=c=>c===' '?'<div class="cell hole"></div>':c==='#'?'<div class="cell block"></div>':`<div class="cell">${colours[c]?person(colours[c][0]):''}</div>`;
+const show=n=>{
+ const [,buses,cells]=levels[n],w=cells[0].length;
+ $('queue').innerHTML=[...buses].map(b=>`<span class="bus" style="--c:${colours[b][0]}" role="img" aria-label="${colours[b][1]} bus"></span>`).join('');
+ $('board').style.cssText=`--n:${w};grid-template-columns:repeat(${w},minmax(0,1fr))`;
+ $('board').setAttribute('aria-label',`Board of level ${n+1}, ${w} by ${cells.length} cells`);
+ $('board').innerHTML=cells.flatMap(r=>[...r]).map(cell).join('');
+ [...$('tabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
+};
+$('tabs').innerHTML=levels.map((_,i)=>`<button type="button" aria-label="Level ${i+1}">${i+1}</button>`).join('');
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show([...$('tabs').children].indexOf(b))});
+show(2);
+
+
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.querySelectorAll('.clip').forEach(c=>{
+ const film=c.querySelector('.film'),play=c.querySelector('.play');
+ let wanted=!calm;
+ const label=()=>{play.textContent=film.paused?'Play video':'Pause video'};
+ const start=()=>film.play().catch(()=>{});
+ film.addEventListener('play',label);film.addEventListener('pause',label);
+ play.addEventListener('click',()=>{wanted=film.paused;film.paused?start():film.pause()});
+ new IntersectionObserver(([e])=>{e.isIntersecting?wanted&&start():film.pause()},{threshold:.35}).observe(film);
+});
+}
+</script>
+</body>
+</html>
