@@ -68,6 +68,20 @@ a{color:inherit;text-underline-offset:3px}
 .four{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,48px) clamp(28px,5vw,72px);margin-top:clamp(36px,5vw,64px)}
 .four h3{margin-bottom:8px}.game .four h3{color:var(--sun)}
 
+.cubes,.ducks{position:relative;padding-top:clamp(84px,9vw,128px)}
+.cubes::before,.ducks::before{content:"";position:absolute;inset:0 0 auto}
+.cubes{background:#a3143a;color:var(--cream)}
+.cubes::before{height:36px;background:radial-gradient(circle at 50% 0,var(--cream) 32px,#fff0 33px) 0 0/128px 72px repeat-x,radial-gradient(circle at 50% 0,var(--sun) 32px,#ffc53100 33px) 64px 0/128px 72px repeat-x}
+.cubes p{color:#ffdfe0}
+.ducks{background:#bfeaf2}
+.ducks::before{height:48px;background:radial-gradient(circle at 50% 0,#fff 33px,#fff0 34px) 0 0/58px 96px repeat-x,radial-gradient(circle at 50% 0,#fff 43px,#fff0 44px) 30px 0/116px 96px repeat-x}
+.pair{grid-template:"head show" auto "facts show" auto/minmax(0,1.2fr) minmax(0,.8fr);row-gap:32px;margin:0}
+.pair.flip{grid-template:"show head" auto "show facts" auto/minmax(0,.8fr) minmax(0,1.2fr)}
+.pair .head{grid-area:head;align-self:end}.pair .show{grid-area:show}
+.facts{grid-area:facts;align-self:start;display:grid;gap:20px}
+.facts h3{margin-bottom:4px}.facts p{font-size:17px}
+.cubes h3{color:var(--sun)}.ducks h3{color:#0c5f8a}
+
 .color{position:relative;z-index:1;margin-top:-1px;background:var(--snow)}
 .color .trio{margin-top:clamp(28px,4vw,44px)}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
@@ -86,6 +100,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;al
 footer .links{margin:0}
 @media(max-width:760px){
  .duo,.lab{grid-template-columns:minmax(0,1fr)}
+ .pair,.pair.flip{grid-template:"head" auto "show" auto "facts" auto/minmax(0,1fr)}
  .phone{width:min(72vw,270px)}.phone.wide{width:100%;padding:6px;border-radius:24px}.phone.wide video{border-radius:19px}
  .four{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}
  .trio{gap:8px}.trio img{border-radius:12px}
@@ -101,7 +116,7 @@ footer .links{margin:0}
     <h1>Ege Altar Deniz</h1>
     <p class="lede">Unity developer in Istanbul. I make mobile games and the tools behind them.</p>
    </div>
-   <div class="links"><a class="btn" href="#coloring">3D coloring</a><a class="btn alt" href="#hop-on">Hop On!</a></div>
+   <div class="links"><a class="btn" href="#coloring">3D coloring</a><a class="btn alt" href="#hop-on">Games</a></div>
   </div>
   <div class="show clip">
    <div class="phone wide"><video class="film" src="coloring.mp4" poster="coloring-poster.jpg" width="1280" height="588" muted loop playsinline preload="auto" aria-label="3D coloring on an iPhone: a model is picked in the showroom, painted with a spray can, zoomed into and finished"></video></div>
@@ -160,6 +175,48 @@ footer .links{margin:0}
    <div><h3>Gameplay</h3><p>Boarding, waiting seats, the timer, wins and losses, and picking up where you left off.</p></div>
    <div><h3>Level editor</h3><p>Draw a level, play it right away, and let the editor check that it can be finished.</p></div>
    <div><h3>Look and feel</h3><p>Bus and crowd animation, fireworks and haptics.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="cubes band" id="cube-carnival">
+ <div class="in">
+  <div class="duo pair flip">
+   <div class="head">
+    <h2>Cube Carnival</h2>
+    <p>A blast puzzle game. Tap groups of cubes to make rockets, bombs and disco balls, then set them off together.</p>
+    <div class="links"><a class="btn" href="https://github.com/egealtar/CubeCarnival">Code on GitHub</a></div>
+   </div>
+   <div class="show clip">
+    <div class="phone"><video class="film" src="cubecarnival.mp4" poster="cubecarnival.jpg" width="540" height="1174" muted loop playsinline preload="metadata" aria-label="Cube Carnival gameplay: cubes are matched, a disco ball turns cubes into bombs and the board blows up"></video></div>
+    <button class="play" type="button">Play video</button>
+   </div>
+   <div class="facts">
+    <div><h3>30 levels</h3><p>Crates, balloons, ice, gifts, safes and teddies come in one at a time.</p></div>
+    <div><h3>Balanced by a bot</h3><p>It played every level a thousand times, and the number of moves comes from how often it won.</p></div>
+    <div><h3>Look and feel</h3><p>Explosions, sound, music and haptics.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="ducks band" id="tub-jam">
+ <div class="in">
+  <div class="duo pair">
+   <div class="head">
+    <h2>Tub Jam</h2>
+    <p>A puzzle game with rubber ducks. Tap a duck that can reach the edge, collect three of a colour, and they burst into bubbles.</p>
+    <div class="links"><a class="btn" href="https://github.com/egealtar/TubJam">Code on GitHub</a></div>
+   </div>
+   <div class="show clip">
+    <div class="phone"><video class="film" src="tubjam.mp4" poster="tubjam.jpg" width="540" height="1174" muted loop playsinline preload="metadata" aria-label="Tub Jam gameplay: rubber ducks swim to the tray and burst in threes until the tub is empty"></video></div>
+    <button class="play" type="button">Play video</button>
+   </div>
+   <div class="facts">
+    <div><h3>30 levels</h3><p>Foam, buckets and ice, and three helpers for tight spots.</p></div>
+    <div><h3>Always solvable</h3><p>A solver checks every level, finds the hints, and makes sure a shuffled tub can still be won.</p></div>
+    <div><h3>Look and feel</h3><p>Animated ducks, bubbles, sound, music and haptics.</p></div>
+   </div>
   </div>
  </div>
 </section>
