@@ -53,34 +53,43 @@ a{color:inherit;text-underline-offset:3px}
 .head p{font-size:19px}
 .lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:24px;overflow:hidden;background:var(--night2)}
 .lab>div{padding:clamp(20px,3vw,36px)}.lab>div:last-child{align-self:center}.tabs{margin-bottom:0}
-.stage{background:#b7cdf3;color:var(--ink);display:grid;gap:20px;align-content:center;justify-items:center}
-.queue{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.bus{width:52px;height:26px;border-radius:8px 8px 5px 5px;background:var(--c);box-shadow:inset 0 -7px 0 #0003,inset 0 4px 0 #fff5;position:relative}
-.bus::before,.bus::after{content:"";position:absolute;bottom:-5px;width:11px;height:11px;border-radius:50%;background:#2a2338;border:3px solid #fff}
-.bus::before{left:7px}.bus::after{right:7px}
-.board{display:grid;gap:4px;width:min(100%,calc(var(--n)*54px))}
-.cell{aspect-ratio:1;border-radius:20%;background:var(--cream);box-shadow:inset 0 -3px 0 #e2d3b4;display:grid;place-items:center}
-.cell.hole{visibility:hidden}.cell.block{background:#4bb431;box-shadow:inset 0 -5px 0 #2f8420}
-.cell svg{width:74%;height:auto}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
-.tabs button{width:44px;height:44px;border:0;border-radius:12px;background:#574a7c;color:#fff;font:600 18px Fredoka,sans-serif;cursor:pointer}
+.stage{padding:0!important;background:linear-gradient(#8fcf6a 0 13%,#cfd6e6 13% 14.5%,#5b6178 14.5% 34%,#cfd6e6 34% 35.5%,#c3d2f0 35.5%);display:grid;place-items:center;overflow:hidden}
+.field{position:relative;width:min(100%,440px);aspect-ratio:7.6/10.6}
+.field>*,.bus>*{position:absolute}
+.bus{width:65.8%;aspect-ratio:520/309;top:2.5%;left:17%;background:url(buses.webp) 0 calc(var(--i)*20%)/100% 600%;transition:left .45s cubic-bezier(.3,1.2,.6,1)}
+.bus.next{left:-52%}.bus.later{left:-125%}.bus.gone{left:110%;transition-timing-function:cubic-bezier(.6,-.3,.8,.6)}
+.cell{width:calc(12.2%*var(--s))}
+.place{width:12.2%}
+.cell,.place{aspect-ratio:1;border-radius:22%;transform:translate(-50%,-50%);background:#eef2ff;box-shadow:inset 0 -3px 0 #a9bbe4}
+.cell.hedge{background:#4bb431;box-shadow:inset 0 -5px 0 #2f8420}
+.place{border:3px solid #f0a93a;background:#ffe3b8;box-shadow:none}
+.friend{width:calc(12.4%*var(--s));aspect-ratio:162/220;padding:0;border:0;background:none;cursor:pointer;transform:translate(-50%,-92%);-webkit-tap-highlight-color:transparent}
+.friend i{display:block;width:100%;height:100%;background:url(friends.webp) calc(var(--i)*20%) 100%/600% 200%;filter:brightness(.82);transform-origin:50% 95%}
+.friend.awake i{background-position-y:0;filter:none}
+.friend.walks i{animation:walk .22s infinite}
+.friend.no i{animation:no .3s}
+.bus .friend{width:18.4%;top:46%;transform:translate(-50%,-62%);clip-path:inset(-20% -20% 38%);pointer-events:none}
+.bus .friend i{animation:sit .25s}
+@keyframes walk{50%{transform:translateY(-14%) rotate(3deg)}}
+@keyframes no{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+@keyframes sit{0%{transform:translateY(-30%)}70%{transform:scale(1.08,.9)}}
+.say{min-height:3.1em;margin-top:4px}
+.tabs{display:flex;gap:6px;margin:18px 0}
+.tabs button{flex:0 1 44px;min-width:0;height:44px;padding:0;border:0;border-radius:12px;background:#574a7c;color:#fff;font:600 18px Fredoka,sans-serif;cursor:pointer}
 .tabs button[aria-pressed=true]{background:var(--sun);color:var(--ink)}
 .four{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,48px) clamp(28px,5vw,72px);margin-top:clamp(36px,5vw,64px)}
 .four h3{margin-bottom:8px}.game .four h3{color:var(--sun)}
 
-.cubes,.ducks{position:relative;padding-top:clamp(84px,9vw,128px)}
-.cubes::before,.ducks::before{content:"";position:absolute;inset:0 0 auto}
-.cubes{background:#a3143a;color:var(--cream)}
-.cubes::before{height:36px;background:radial-gradient(circle at 50% 0,var(--cream) 32px,#fff0 33px) 0 0/128px 72px repeat-x,radial-gradient(circle at 50% 0,var(--sun) 32px,#ffc53100 33px) 64px 0/128px 72px repeat-x}
-.cubes p{color:#ffdfe0}
-.ducks{background:#bfeaf2}
-.ducks::before{height:48px;background:radial-gradient(circle at 50% 0,#fff 33px,#fff0 34px) 0 0/58px 96px repeat-x,radial-gradient(circle at 50% 0,#fff 43px,#fff0 44px) 30px 0/116px 96px repeat-x}
+.cubes{background:#9c1826;color:var(--cream)}
+.cubes p{color:#ffe3dc}
+.ducks{background:#0f4338;color:var(--cream)}
+.ducks p{color:#d3e9e2}
 .pair{grid-template:"head show" auto "facts show" auto/minmax(0,1.2fr) minmax(0,.8fr);row-gap:32px;margin:0}
 .pair.flip{grid-template:"show head" auto "show facts" auto/minmax(0,.8fr) minmax(0,1.2fr)}
 .pair .head{grid-area:head;align-self:end}.pair .show{grid-area:show}
 .facts{grid-area:facts;align-self:start;display:grid;gap:20px}
 .facts h3{margin-bottom:4px}.facts p{font-size:17px}
-.cubes h3{color:var(--sun)}.ducks h3{color:#0c5f8a}
+.cubes h3,.ducks h3{color:#f5cb6c}
 
 .color{position:relative;z-index:1;margin-top:-1px;background:var(--snow)}
 .color .trio{margin-top:clamp(28px,4vw,44px)}
@@ -152,29 +161,28 @@ footer .links{margin:0}
   <div class="duo">
    <div class="head">
     <h2>Hop On!</h2>
-    <p>A mobile puzzle game I made in Unity. Tap passengers out of the crowd and onto the bus of their colour before the time runs out.</p>
+    <p>A puzzle game about friends in animal suits and their buses. Tap them out of the crowd, fill every bus with three of its colour, and be done before the time runs out.</p>
     <div class="links"><a class="btn" href="https://github.com/egealtar/HopOn">Code on GitHub</a></div>
    </div>
    <div class="show clip">
-    <div class="phone"><video class="film" src="hopon.mp4" poster="poster.jpg" width="540" height="1174" muted loop playsinline preload="metadata" aria-label="Hop On! gameplay on an iPhone: levels 2 and 3 are played and won"></video></div>
+    <div class="phone"><video class="film" src="hopon.mp4" poster="poster.jpg" width="540" height="1174" muted loop playsinline preload="metadata" aria-label="Hop On! gameplay by day, in the evening and at night: the friends hop on their bus, boxes open, buses fill up, and the last one leaves with fireworks"></video></div>
     <button class="play" type="button">Play video</button>
    </div>
   </div>
   <div class="lab">
-   <div class="stage">
-    <div class="queue" id="queue"></div>
-        <div class="board" id="board" role="img"></div>
-   </div>
+   <div class="stage"><div class="field" id="field"></div></div>
    <div>
-    <h3>Six levels</h3>
-    <p style="margin-top:8px">Pick one to see its board and the buses that will come.</p>
+    <h3>Play a level here</h3>
+    <p style="margin-top:8px">Tap a friend whose eyes are open. Three of one colour fill a bus. Whoever does not match it waits, and once all five places are taken the level is lost.</p>
     <div class="tabs" id="tabs" role="group" aria-label="Level"></div>
+    <p class="say" id="say" role="status"></p>
+    <button class="play" id="again" type="button">Start again</button>
    </div>
   </div>
   <div class="four">
-   <div><h3>Gameplay</h3><p>Boarding, waiting seats, the timer, wins and losses, and picking up where you left off.</p></div>
+   <div><h3>30 levels</h3><p>Boxes hide who is inside, burrows let friends out one by one, and the town goes from noon to night.</p></div>
    <div><h3>Level editor</h3><p>Draw a level, play it right away, and let the editor check that it can be finished.</p></div>
-   <div><h3>Look and feel</h3><p>Bus and crowd animation, fireworks and haptics.</p></div>
+   <div><h3>Look and feel</h3><p>A crowd that sleeps, wakes up and worries, a bus for every animal, sound, music and haptics.</p></div>
   </div>
  </div>
 </section>
@@ -184,15 +192,15 @@ footer .links{margin:0}
   <div class="duo pair flip">
    <div class="head">
     <h2>Cube Carnival</h2>
-    <p>A blast puzzle game. Tap groups of cubes to make rockets, bombs and disco balls, then set them off together.</p>
+    <p>A blast puzzle game set at the carnival of Venice. Tap groups of cubes to make rockets, bombs and mirror balls, then set them off together.</p>
     <div class="links"><a class="btn" href="https://github.com/egealtar/CubeCarnival">Code on GitHub</a></div>
    </div>
    <div class="show clip">
-    <div class="phone"><video class="film" src="cubecarnival.mp4" poster="cubecarnival.jpg" width="540" height="1174" muted loop playsinline preload="metadata" aria-label="Cube Carnival gameplay: cubes are matched, a disco ball turns cubes into bombs and the board blows up"></video></div>
+    <div class="phone"><video class="film" src="cubecarnival.mp4" poster="cubecarnival.jpg" width="540" height="1174" muted loop playsinline preload="metadata" aria-label="Cube Carnival gameplay at a canal in Venice, at dusk and at night: a rocket meets a bomb, a mirror ball turns cubes into bombs, two mirror balls clear the board"></video></div>
     <button class="play" type="button">Play video</button>
    </div>
    <div class="facts">
-    <div><h3>30 levels</h3><p>Crates, balloons, ice, gifts, safes and teddies come in one at a time.</p></div>
+    <div><h3>30 levels</h3><p>Crates, lanterns, masks, ice, gifts and safes come in one at a time.</p></div>
     <div><h3>Balanced by a bot</h3><p>It played every level a thousand times, and the number of moves comes from how often it won.</p></div>
     <div><h3>Look and feel</h3><p>Explosions, sound, music and haptics.</p></div>
    </div>
@@ -209,7 +217,7 @@ footer .links{margin:0}
     <div class="links"><a class="btn" href="https://github.com/egealtar/TubJam">Code on GitHub</a></div>
    </div>
    <div class="show clip">
-    <div class="phone"><video class="film" src="tubjam.mp4" poster="tubjam.jpg" width="540" height="1174" muted loop playsinline preload="metadata" aria-label="Tub Jam gameplay: rubber ducks swim to the tray and burst in threes until the tub is empty"></video></div>
+    <div class="phone"><video class="film" src="tubjam.mp4" poster="tubjam.jpg" width="540" height="1174" muted loop playsinline preload="metadata" aria-label="Tub Jam gameplay: rubber ducks swim to the tray and burst in threes, the last free place turns the tray red, and the tub is emptied"></video></div>
     <button class="play" type="button">Play video</button>
    </div>
    <div class="facts">
@@ -255,31 +263,135 @@ footer .links{margin:0}
 <script>
 {
 const $=i=>document.getElementById(i);
-const colours={R:['#e3263f','red'],B:['#2470e6','blue'],G:['#35a02b','green'],Y:['#f7b515','yellow'],P:['#8a49d6','purple'],O:['#f47a1f','orange']};
-const levels=[
- [60,'RBG',['.R.B.','GRBG.','.RBG.','.....']],
- [60,'BRRG',['.RRR.','GBGRB','B#.#R','.GR..']],
- [75,'RYGRB',['R.RB.R','RB##RR','GYBYGG',' .Y.. ']],
- [90,'RYBGRP',['R.BGR.G','PY#G#PB','BPYRYRR',' ..R.. ']],
- [120,'GRRYBPOB',['PG.B.GR','Y#BRB#O','BOP.RBR','#GYBYR#',' .ORP. ',' ..... ']],
- [150,'OORRYGBBP',['OR.R.RY','R#RGO#B','BBO.BPB','#YY.GO#',' BO.RG ','  PPO  ']]
-];
-const person=c=>`<svg viewBox="0 0 40 48" aria-hidden="true"><g fill="${c}"><rect x="11" y="32" width="8" height="15" rx="4"/><rect x="21" y="32" width="8" height="15" rx="4"/><rect x="2" y="21" width="9" height="17" rx="4.5" transform="rotate(14 6 21)"/><rect x="29" y="21" width="9" height="17" rx="4.5" transform="rotate(-14 34 21)"/><rect x="9" y="19" width="22" height="20" rx="9"/><circle cx="20" cy="11" r="10.5"/></g><circle cx="16" cy="7" r="3" fill="#fff" opacity=".55"/></svg>`;
-const cell=c=>c===' '?'<div class="cell hole"></div>':c==='#'?'<div class="cell block"></div>':`<div class="cell">${colours[c]?person(colours[c][0]):''}</div>`;
-const show=n=>{
- const [,buses,cells]=levels[n],w=cells[0].length;
- $('queue').innerHTML=[...buses].map(b=>`<span class="bus" style="--c:${colours[b][0]}" role="img" aria-label="${colours[b][1]} bus"></span>`).join('');
- $('board').style.cssText=`--n:${w};grid-template-columns:repeat(${w},minmax(0,1fr))`;
- $('board').setAttribute('aria-label',`Board of level ${n+1}, ${w} by ${cells.length} cells`);
- $('board').innerHTML=cells.flatMap(r=>[...r]).map(cell).join('');
- [...$('tabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
+const names={R:'Red',B:'Blue',G:'Green',Y:'Yellow',P:'Purple',O:'Orange'};
+// The buses in their order, then the board: # is a hedge, a blank is no ground.
+const levels={
+ 1:['OBY','OOO','BBB','YYY'],
+ 2:['OBY','BYB','OOO','YBY'],
+ 3:['OYGB',' BO ','OBBY','OGYY',' GG '],
+ 4:['OYGYB','YYYYO','OYY.O',' .BB ','  B  ',' GGG '],
+ 5:['YOGRYB','YBBBY','Y#.#Y','.GGG.','O#O#O','YRRRY'],
+ 6:['RBRGYOG','  RBR  ','  YYY  ','OGGGGGO','RRBGBRR','  .O.  '],
+ 7:['RRRGGPYYBB',' RRRRR ',' GGGPR ','YYGGGYY','  YBY  ','  RRR  ','BBBBPPB']
 };
-$('tabs').innerHTML=levels.map((_,i)=>`<button type="button" aria-label="Level ${i+1}">${i+1}</button>`).join('');
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show([...$('tabs').children].indexOf(b))});
-show(2);
+const Wide=7.6,High=10.6,Seats=3,Places=5,SeatX=[27,45.5,64];
+let game;
 
+const put=(e,x,y)=>{e.style.left=x/Wide*100+'%';e.style.top=y/High*100+'%'};
+const add=(name,parent=$('field'),tag='div')=>{const e=document.createElement(tag);e.className=name;parent.append(e);return e};
+const say=text=>{$('say').textContent=text};
+const goal=g=>{const n=g.buses.length-g.bus;say(n+(n>1?' buses':' bus')+' to fill')};
+const until=done=>new Promise(go=>{const look=()=>done()?go():requestAnimationFrame(look);look()});
+const pause=ms=>new Promise(go=>setTimeout(go,calm?0:ms));
+
+function start(n){
+ const [buses,...rows]=levels[n],width=rows[0].length;
+ $('field').replaceChildren();
+ const g=game={n,buses,friends:[],ground:new Map(),taken:0,bus:0,shown:0,riders:0,places:Array(Places).fill(null),over:false};
+ const size=Math.min(1.3,7.2/width,5/rows.length/.86);
+ $('field').style.setProperty('--s',size);
+ g.x=c=>Wide/2+(c+.5-width/2)*size;g.y=r=>7.95+((r+.5-rows.length/2)*.86)*size;g.feet=.3*size;
+ g.cars=[...buses].map((b,i)=>{const e=add('bus '+(i?i>1?'later':'next':''));e.style.setProperty('--i',Object.keys(names).indexOf(b));return e});
+ g.places.forEach((_,i)=>put(add('place'),Wide/2+i-2,4.25));
+ rows.forEach((row,r)=>[...row].forEach((c,k)=>{
+  if(c===' ')return;
+  put(add(c==='#'?'cell hedge':'cell'),g.x(k),g.y(r));
+  if(c!=='#')g.ground.set(r+','+k,null);
+ }));
+ rows.forEach((row,r)=>[...row].forEach((c,k)=>{
+  if(!names[c])return;
+  const e=add('friend',$('field'),'button'),f={e,c,r,k};
+  e.type='button';e.innerHTML='<i></i>';e.style.setProperty('--i',Object.keys(names).indexOf(c));
+  put(e,g.x(k),g.y(r)+g.feet);e.addEventListener('click',()=>tap(g,f));
+  g.ground.set(r+','+k,f);g.friends.push(f);
+ }));
+ wake(g);
+ goal(g);
+ [...$('tabs').children].forEach(b=>b.setAttribute('aria-pressed',+b.textContent===n));
+}
+
+// The shortest way over free ground to the upper edge.
+function wayOut(g,f){
+ const from=new Map([[f.r+','+f.k,null]]);
+ for(const at of from.keys()){
+  const [r,k]=at.split(',').map(Number);
+  if(!r){const way=[];for(let p=at;p;p=from.get(p))way.unshift(p.split(',').map(Number));return way}
+  for(const to of [[r-1,k],[r,k-1],[r,k+1],[r+1,k]].map(String))
+   if(!from.has(to)&&g.ground.get(to)===null)from.set(to,at);
+ }
+}
+
+function wake(g){
+ for(const f of g.friends)if(!f.left){
+  const free=!!wayOut(g,f);
+  f.e.classList.toggle('awake',free);
+  f.e.setAttribute('aria-label',names[f.c]+(free?' friend':' friend, asleep'));
+ }
+}
+
+const fits=(g,f)=>f.c===g.buses[g.bus];
+
+// The rules are settled at once, the walking follows.
+function tap(g,f){
+ if(g.over||f.left)return;
+ const way=wayOut(g,f),place=g.places.indexOf(null);
+ if(!way||!fits(g,f)&&place<0){
+  f.e.classList.remove('no');void f.e.offsetWidth;f.e.classList.add('no');
+  return say(way?'No place left to wait.':'Still asleep: somebody is in the way.');
+ }
+ f.left=true;g.ground.set(f.r+','+f.k,null);f.e.classList.add('awake');
+ if(fits(g,f))board(g,f,way);
+ else{g.places[place]=f;f.there=walk(g,f,[...way.map(([r,k])=>[g.x(k),g.y(r)+g.feet]),[Wide/2+place-2,4.45]])}
+ wake(g);
+ const stuck=!g.places.includes(null);
+ if(g.bus===g.buses.length||stuck){g.over=true;say('');finish(g,stuck)}
+ else goal(g);
+}
+
+function board(g,f,way=[]){
+ const bus=g.bus,seat=g.taken++;
+ f.there=(async()=>{
+  await f.there;
+  const stop=[2.9+seat*.9,3.75];
+  await walk(g,f,[...way.map(([r,k])=>[g.x(k),g.y(r)+g.feet]),stop]);
+  if(g.shown!==bus){await until(()=>g.shown===bus);await pause(seat*70)}
+  const car=g.cars[bus];
+  car.append(f.e);f.e.style.top='';f.e.style.left=SeatX[seat]+'%';
+  if(++g.riders===Seats){
+   await pause(260);
+   g.riders=0;car.classList.add('gone');
+   g.cars[bus+1]?.classList.remove('next');g.cars[bus+2]?.classList.replace('later','next');
+   await pause(380);
+   g.shown++;
+  }
+ })();
+ if(g.taken===Seats){
+  g.taken=0;g.bus++;
+  g.places.forEach((w,i)=>{if(w&&fits(g,w)&&g.taken<Seats){g.places[i]=null;board(g,w)}});
+ }
+}
+
+async function walk(g,f,points){
+ const all=[[parseFloat(f.e.style.left)*Wide/100,parseFloat(f.e.style.top)*High/100],...points];
+ const steps=all.map((p,i)=>i?Math.hypot(p[0]-all[i-1][0],p[1]-all[i-1][1]):0),length=steps.reduce((a,b)=>a+b);
+ let gone=0;
+ const frames=all.map((p,i)=>({left:p[0]/Wide*100+'%',top:p[1]/High*100+'%',offset:length?(gone+=steps[i])/length:i/(all.length-1)}));
+ f.e.classList.add('walks');f.e.style.zIndex=2;
+ await f.e.animate(frames,{duration:calm?1:length*130,easing:'linear'}).finished;
+ f.e.classList.remove('walks');put(f.e,...points.at(-1));
+}
+
+async function finish(g,lost){
+ await Promise.all(g.friends.map(f=>f.there));
+ if(game===g)say(lost?'All five places are taken. Start again?':'Everybody is on board!');
+}
 
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('tabs').innerHTML=Object.keys(levels).map(n=>`<button type="button" aria-label="Level ${n}">${n}</button>`).join('');
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)start(+b.textContent)});
+$('again').addEventListener('click',()=>start(game.n));
+start(3);
+
 document.querySelectorAll('.clip').forEach(c=>{
  const film=c.querySelector('.film'),play=c.querySelector('.play');
  let wanted=!calm;
